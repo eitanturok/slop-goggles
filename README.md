@@ -43,6 +43,7 @@ camera ─► PlanarTracker (every frame, ~10 ms) ─────────►
 
 ## Roadmap
 
+- [ ] Run the 5-photo test set ([testset/MANIFEST.md](testset/MANIFEST.md))
 - [ ] Step 0: shoot and run the 20-photo test ([docs/PHOTO_TEST.md](docs/PHOTO_TEST.md))
 - [ ] Confirm the image API schema and fix `PangramImageDetector._post/_normalize`
 - [ ] Record a real walk, tune YOLO-World prompts and thresholds

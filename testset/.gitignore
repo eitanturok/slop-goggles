@@ -1,0 +1,7 @@
+# Photos from news sites are copyrighted: keep them local, commit only the manifest.
+*.jpg
+*.jpeg
+*.png
+*.webp
+# Your own photos are fine to commit. Name them own_*.jpg
+!own_*
