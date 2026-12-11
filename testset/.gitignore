@@ -5,3 +5,6 @@
 *.webp
 # Your own photos are fine to commit. Name them own_*.jpg
 !own_*
+.clips/
+*.mp4
+!own_*.mp4
