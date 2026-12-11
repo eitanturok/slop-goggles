@@ -39,10 +39,11 @@ camera ─► PlanarTracker (every frame, ~10 ms) ─────────►
 | `slopgoggles/detector.py` | Pangram client (**verify the endpoint, see the docstring**) + mock |
 | `slopgoggles/budget.py` | Hard $ and calls-per-minute caps |
 | `tools/bench_pangram.py` | Measure real latency and accuracy on photos of screens |
+| `tools/highlight.py` | One photo in → AI region boxed + tinted, rest marked "not AI" ([example](docs/img/highlight_example.jpg)) |
 
 ## Roadmap
 
-- [ ] Step 0: run 20 Times Square phone photos through Pangram ([REQUIREMENTS §4](docs/REQUIREMENTS.md#4-recommended-plan))
+- [ ] Step 0: shoot and run the 20-photo test ([docs/PHOTO_TEST.md](docs/PHOTO_TEST.md))
 - [ ] Confirm the image API schema and fix `PangramImageDetector._post/_normalize`
 - [ ] Record a real walk, tune YOLO-World prompts and thresholds
 - [ ] Pick hardware: Spectacles dev kit / Quest 3 / Ray-Ban Meta
