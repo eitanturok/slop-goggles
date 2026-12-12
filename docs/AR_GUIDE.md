@@ -103,6 +103,39 @@ Rules:
 
 On Spectacles, using the camera normally turns off open internet access for that Lens, to protect bystanders' privacy. Snap allows camera + AI only through its built-in OpenAI/Gemini integrations. Calling Pangram means using **extended (experimental) permissions**, which work on your own device for development but can't be published to the Lens store. For a personal demo that's fine. Check Snap's current permission docs before you start, because these rules change often.
 
+## Reuse, don't rebuild
+
+Almost every piece exists already. The only parts that are truly ours: **the Pangram call, the budget, and the detection registry.**
+
+| Piece | Reuse this | License / catch |
+|---|---|---|
+| Quest camera → 2D detections → 3D anchored markers | **[oculus-samples/Unity-PassthroughCameraApiSamples](https://github.com/oculus-samples/Unity-PassthroughCameraApiSamples)**, `MultiObjectDetection` scene | Oculus SDK License (commercial use generally OK); some files MIT |
+| Quest camera → cloud vision model, WebRTC streaming, QR tracking | **[xrdevrob/QuestCameraKit](https://github.com/xrdevrob/QuestCameraKit)** (includes an OpenAI-vision sample, the same shape as a Pangram call) | Check repo license |
+| Lightweight Quest camera access package | **[Uralstech/UXR.QuestCamera](https://github.com/Uralstech/UXR.QuestCamera)** | Apache 2.0 |
+| Specs: cloud vision result → 3D point, late-answer safe | **[Snapchat/Spectacles-Sample](https://github.com/Snapchat/Spectacles-Sample)**, `Depth Cache` | Snap sample terms |
+| Specs: remember spots across sessions | same repo, `Spatial Persistence` | Snap sample terms |
+| "Where are the signs?" (open-vocabulary detector) | **Grounding DINO** or **OWLv2** (Apache 2.0) on a laptop/server; **YOLO-World** for speed | YOLO-World via Ultralytics is **AGPL-3.0**: fine for this open-source repo, a problem if this ever goes closed-source |
+| On-headset small detector | Unity Inference Engine (Sentis) + YOLO, already in Meta's sample | Model licenses vary |
+| 2D tracking, perspective fixes, hashing | **OpenCV** (already used here) | Apache 2.0 |
+
+### Setup that reuses the most code: thin headset, laptop brain
+
+```
+Quest / Specs                               Laptop (this repo, Python)
+─────────────                               ──────────────────────────
+camera frame + pose + frame id ──WebRTC/WebSocket──► proposer (Grounding DINO / YOLO-World)
+                                                     → registry check → Pangram → budget
+store pose₀ by frame id                              
+                ◄──── {frame id, 2D box, verdict} ────
+unproject box with pose₀ + depth → world box
+spawn "AI detected" (anchored)
+```
+
+- The headset app stays tiny: Meta's sample + QuestCameraKit's streaming + a box prefab.
+- All the logic we've already written (`pipeline.py`, `budget.py`, `detector.py`) keeps running in Python, unchanged, and is easy to debug.
+- Cost: needs Wi-Fi or tethering to the laptop (a phone hotspot works for Times Square). Later, move the logic onto the device if it matters.
+- On Specs the same split works, but sending camera frames off the glasses is the experimental permission mentioned above.
+
 ## What the code looks like (sketch)
 
 *Pseudocode, close to real API names but not copy-paste ready.*
@@ -147,6 +180,7 @@ if (verdict.score > 0.8) {
 
 ## Build order
 
+0. Fork Meta's `Unity-PassthroughCameraApiSamples` rather than starting a blank Unity project.
 1. Quest 3: run the MultiObjectDetection sample unchanged.
 2. Replace the marker with a red frame + "AI detected" label that faces you.
 3. Replace YOLO with: a rectangle/sign detector + a fake "everything is AI" answer delayed by 1 s. Check that boxes still land right when the answer is late (saved pose!).
