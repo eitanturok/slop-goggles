@@ -2,7 +2,7 @@
 
 Walk down the street and see a red box around every AI-generated image: billboards, screens, posters. It uses [Pangram Image](https://pangram.com/blog/introducing-pangram-image-1-0) to detect AI imagery and a planar tracker that keeps each box locked on as your head moves.
 
-**Read [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md) first.** It covers which glasses can actually do this, what Pangram costs, and what to test before buying hardware.
+**Read [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md) first**, then [docs/AR_GUIDE.md](docs/AR_GUIDE.md) for how the box stays pinned on real glasses. It covers which glasses can actually do this, what Pangram costs, and what to test before buying hardware.
 
 ## Quick start (no glasses, no credits)
 
